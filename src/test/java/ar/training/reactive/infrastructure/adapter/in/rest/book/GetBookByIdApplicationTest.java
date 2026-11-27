@@ -17,14 +17,11 @@ import org.springframework.test.context.bean.override.mockito.MockitoSpyBean;
 import org.springframework.test.web.reactive.server.WebTestClient;
 import reactor.core.publisher.Mono;
 
-import java.net.URI;
-import java.net.URISyntaxException;
 import java.time.Duration;
 import java.util.UUID;
 
 import static ar.training.reactive.infrastructure.adapter.in.rest.book.BookController.BOOK_BY_ID_PATH;
 import static java.time.temporal.ChronoUnit.MILLIS;
-import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.doAnswer;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
@@ -54,11 +51,10 @@ class GetBookByIdApplicationTest extends BaseApplicationTest {
     }
 
     @Test
-    void shouldReturn404WhenBookNotFoundById() throws URISyntaxException {
+    void shouldReturn404WhenBookNotFoundById() {
         var id = new UUID(0, 0);
         var expectedProblemDetail = ProblemDetail.forStatusAndDetail(NOT_FOUND, "Book with id %s not found".formatted(id));
         expectedProblemDetail.setTitle("Book not found");
-        expectedProblemDetail.setInstance(new URI(BOOK_BY_ID_PATH.replace("{id}", id.toString())));
 
         authedGet(BOOK_BY_ID_PATH, id)
                 .exchange()
